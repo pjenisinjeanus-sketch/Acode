@@ -86,6 +86,7 @@ function init($el) {
  * Loads all sidebar apps.
  */
 async function loadApps() {
+	add(...(await import("./aiChat")).default);
 	add(...(await import("./files")).default);
 	add(...(await import("./searchInFiles")).default);
 	add(...(await import("./extensions")).default);

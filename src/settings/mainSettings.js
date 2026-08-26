@@ -57,6 +57,14 @@ export default function mainSettings() {
 			chevron: true,
 		},
 		{
+			key: "ai-settings",
+			text: "AI Settings",
+			icon: "smart_toy",
+			info: "Configure AI providers, API keys, models, and inline completions.",
+			category: categories.core,
+			chevron: true,
+		},
+		{
 			key: "terminal-settings",
 			text: `${strings["terminal settings"]}`,
 			icon: "terminal",
@@ -232,6 +240,10 @@ export default function mainSettings() {
 			case "terminal-settings":
 			case "lsp-settings":
 				appSettings.uiSettings[key].show();
+				break;
+
+			case "ai-settings":
+				import("./ai").then(({ default: openAISettingsPage }) => openAISettingsPage());
 				break;
 
 			case "theme":

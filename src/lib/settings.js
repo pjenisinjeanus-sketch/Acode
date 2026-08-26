@@ -217,6 +217,19 @@ class Settings {
 			developerMode: false,
 			shiftClickSelection: true,
 			showShareButton: true,
+			ai: {
+				provider: "anthropic",
+				maxTokens: 8192,
+				systemPrompt: "",
+				inlineCompletionEnabled: true,
+				inlineCompletionDebounceMs: 600,
+				providers: {
+					anthropic: { apiKey: "", model: "claude-opus-5" },
+					openai: { apiKey: "", model: "gpt-4o" },
+					"openai-compatible": { apiKey: "", baseUrl: "", model: "llama3" },
+					gemini: { apiKey: "", model: "gemini-2.5-pro" },
+				},
+			},
 		};
 		this.value = structuredClone(this.#defaultSettings);
 	}

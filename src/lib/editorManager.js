@@ -48,6 +48,7 @@ import { handleLineNumberClick } from "cm/lineNumberSelection";
 import localWordCompletions, {
 	localWordCompletionSource,
 } from "cm/localWordCompletions";
+import { aiInlineCompletion } from "cm/aiCompletion";
 import lspApi from "cm/lsp/api";
 import lspClientManager, { lspCompletionEnabled } from "cm/lsp/clientManager";
 import {
@@ -952,6 +953,8 @@ async function EditorManager($header, $body) {
 	const readOnlyCompartment = new Compartment();
 	// Compartment for scrolling past the end of the file
 	const scrollPastEndCompartment = new Compartment();
+	// Compartment for AI inline completion
+	const aiCompletionCompartment = new Compartment();
 	// Compartment for language mode (allows async loading/reconfigure)
 	const languageCompartment = new Compartment();
 	// Compartment for LSP extensions so we can swap per file
@@ -1298,6 +1301,14 @@ async function EditorManager($header, $body) {
 				};
 				const factor = factorMap[value] ?? 1.0;
 				return scrollPastEndCustom(factor);
+			},
+		},
+		{
+			keys: ["ai"],
+			compartments: [aiCompletionCompartment],
+			build() {
+				const enabled = appSettings?.value?.ai?.inlineCompletionEnabled !== false;
+				return enabled ? aiInlineCompletion() : [];
 			},
 		},
 	];
@@ -3497,6 +3508,10 @@ async function EditorManager($header, $body) {
 	});
 
 	// Live autocompletion (activateOnTyping)
+	appSettings.on("update:ai", function () {
+		applyOptions(["ai"]);
+	});
+
 	appSettings.on("update:liveAutoCompletion", function () {
 		applyOptions(["liveAutoCompletion"]);
 	});
