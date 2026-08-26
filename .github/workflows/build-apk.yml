@@ -1,0 +1,53 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: "Build flavor"
+        required: false
+        default: "paid dev apk"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Cordova
+        run: npm install -g cordova
+
+      - name: Setup Android platform
+        run: npm run setup
+
+      - name: Build APK
+        run: |
+          node utils/storage_manager.mjs y
+          npm run build ${{ github.event.inputs.flavor || 'paid dev apk' }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: acode-debug-${{ github.sha }}
+          path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
