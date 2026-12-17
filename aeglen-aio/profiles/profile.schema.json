@@ -1,0 +1,1150 @@
+{
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "$id" : "https://aeglen.local/schemas/profile-v1.json",
+  "title" : "Aeglen AIO profile",
+  "$ref" : "#/$defs/ProfileConfig",
+  "$defs" : {
+    "ProfileConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "schemaVersion" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "profileName" : {
+          "type" : "string"
+        },
+        "description" : {
+          "type" : "string"
+        },
+        "account" : {
+          "$ref" : "#/$defs/AccountConfig"
+        },
+        "goals" : {
+          "$ref" : "#/$defs/GoalConfig"
+        },
+        "tasks" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/TaskConfig"
+          }
+        },
+        "loadouts" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/LoadoutConfig"
+          }
+        },
+        "traversal" : {
+          "$ref" : "#/$defs/TraversalConfig"
+        },
+        "ai" : {
+          "$ref" : "#/$defs/AiAdvisorConfig"
+        },
+        "humanization" : {
+          "$ref" : "#/$defs/HumanizationConfig"
+        },
+        "breaks" : {
+          "$ref" : "#/$defs/BreakConfig"
+        },
+        "globalStopConditions" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/StopCondition"
+          }
+        },
+        "overlay" : {
+          "$ref" : "#/$defs/OverlayConfig"
+        }
+      },
+      "required" : [ "schemaVersion", "profileName", "description", "account", "goals", "tasks", "loadouts", "traversal", "ai", "humanization", "breaks", "globalStopConditions", "overlay" ]
+    },
+    "AccountConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "mode" : {
+          "enum" : [ "STANDARD", "IRONMAN", "HARDCORE_IRONMAN", "ULTIMATE_IRONMAN" ]
+        },
+        "members" : {
+          "type" : "boolean"
+        },
+        "autosaveOnStart" : {
+          "type" : "boolean"
+        },
+        "economy" : {
+          "$ref" : "#/$defs/EconomyConfig"
+        },
+        "ironman" : {
+          "$ref" : "#/$defs/IronmanConfig"
+        }
+      },
+      "required" : [ "mode", "members", "autosaveOnStart", "economy", "ironman" ]
+    },
+    "EconomyConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "geBuyEnabled" : {
+          "type" : "boolean"
+        },
+        "geSellEnabled" : {
+          "type" : "boolean"
+        },
+        "sellMinValueGp" : {
+          "type" : "integer"
+        },
+        "sellSmallStackMaxQuantity" : {
+          "type" : "integer"
+        },
+        "maxBuyPremiumPercent" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "restockQuantityMultiplier" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "minCashReserveGp" : {
+          "type" : "integer"
+        },
+        "bondRenewalCheck" : {
+          "type" : "boolean"
+        },
+        "membershipWarnDays" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "geBuyEnabled", "geSellEnabled", "sellMinValueGp", "sellSmallStackMaxQuantity", "maxBuyPremiumPercent", "restockQuantityMultiplier", "minCashReserveGp", "bondRenewalCheck", "membershipWarnDays" ]
+    },
+    "IronmanConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "autoGatherPrerequisites" : {
+          "type" : "boolean"
+        },
+        "maxGatherPlanDepth" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "maxObtainAttempts" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "skipUnobtainableTasks" : {
+          "type" : "boolean"
+        }
+      },
+      "required" : [ "autoGatherPrerequisites", "maxGatherPlanDepth", "maxObtainAttempts", "skipUnobtainableTasks" ]
+    },
+    "GoalConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "selectionStrategy" : {
+          "enum" : [ "PRIORITY_ORDER", "ROLLING_LOWEST_LEVEL", "ROUND_ROBIN", "UTILITY_AI" ]
+        },
+        "preferNonMaxed" : {
+          "type" : "boolean"
+        },
+        "levelGoalMode" : {
+          "enum" : [ "STRICT", "SOFT_OVERLEVEL" ]
+        },
+        "overlevelAllowance" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "rotationIntervalMinutes" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "skills" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/SkillGoal"
+          }
+        },
+        "quests" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/QuestGoal"
+          }
+        },
+        "bosses" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/BossGoal"
+          }
+        }
+      },
+      "required" : [ "selectionStrategy", "preferNonMaxed", "levelGoalMode", "overlevelAllowance", "rotationIntervalMinutes", "skills", "quests", "bosses" ]
+    },
+    "SkillGoal" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "skill" : {
+          "enum" : [ "ATTACK", "HITPOINTS", "MINING", "STRENGTH", "AGILITY", "SMITHING", "DEFENCE", "HERBLORE", "FISHING", "RANGED", "THIEVING", "COOKING", "PRAYER", "CRAFTING", "FIREMAKING", "MAGIC", "FLETCHING", "WOODCUTTING", "RUNECRAFT", "SLAYER", "FARMING", "CONSTRUCTION", "HUNTER" ]
+        },
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "targetLevel" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "priority" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "skill", "enabled", "targetLevel", "priority" ]
+    },
+    "QuestGoal" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "questId" : {
+          "type" : "string"
+        },
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "priority" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "questId", "enabled", "priority" ]
+    },
+    "BossGoal" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "bossId" : {
+          "type" : "string"
+        },
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "targetKillCount" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "priority" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "taskId" : {
+          "type" : "string"
+        }
+      },
+      "required" : [ "bossId", "enabled", "targetKillCount", "priority", "taskId" ]
+    },
+    "TaskConfig" : {
+      "oneOf" : [ {
+        "$ref" : "#/$defs/SkillingTaskConfig"
+      }, {
+        "$ref" : "#/$defs/CombatTaskConfig"
+      }, {
+        "$ref" : "#/$defs/QuestTaskConfig"
+      } ]
+    },
+    "SkillingTaskConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "type" : {
+          "const" : "SKILLING"
+        },
+        "id" : {
+          "type" : "string"
+        },
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "priority" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "skill" : {
+          "enum" : [ "ATTACK", "HITPOINTS", "MINING", "STRENGTH", "AGILITY", "SMITHING", "DEFENCE", "HERBLORE", "FISHING", "RANGED", "THIEVING", "COOKING", "PRAYER", "CRAFTING", "FIREMAKING", "MAGIC", "FLETCHING", "WOODCUTTING", "RUNECRAFT", "SLAYER", "FARMING", "CONSTRUCTION", "HUNTER" ]
+        },
+        "resourceNames" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          }
+        },
+        "resourceObjectIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "interactAction" : {
+          "type" : "string"
+        },
+        "productItemIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "toolItemIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "minimumLevel" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "workArea" : {
+          "$ref" : "#/$defs/Area"
+        },
+        "bankArea" : {
+          "$ref" : "#/$defs/Area"
+        },
+        "inventoryMode" : {
+          "enum" : [ "BANK", "DROP" ]
+        },
+        "keepItemIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "loadoutId" : {
+          "type" : "string"
+        },
+        "attention" : {
+          "enum" : [ "LOW", "MEDIUM", "HIGH" ]
+        },
+        "stopConditions" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/StopCondition"
+          }
+        }
+      },
+      "required" : [ "type", "id", "enabled", "priority", "skill", "resourceNames", "resourceObjectIds", "interactAction", "productItemIds", "toolItemIds", "minimumLevel", "workArea", "bankArea", "inventoryMode", "keepItemIds", "loadoutId", "attention", "stopConditions" ]
+    },
+    "Area" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "minX" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "minY" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "maxX" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "maxY" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "plane" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "minX", "minY", "maxX", "maxY", "plane" ]
+    },
+    "StopCondition" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "type" : {
+          "enum" : [ "NONE", "RUNTIME_MINUTES", "LEVEL_REACHED", "XP_GAINED", "PROFIT_GAINED" ]
+        },
+        "threshold" : {
+          "type" : "integer"
+        },
+        "skills" : {
+          "type" : "array",
+          "items" : {
+            "enum" : [ "ATTACK", "HITPOINTS", "MINING", "STRENGTH", "AGILITY", "SMITHING", "DEFENCE", "HERBLORE", "FISHING", "RANGED", "THIEVING", "COOKING", "PRAYER", "CRAFTING", "FIREMAKING", "MAGIC", "FLETCHING", "WOODCUTTING", "RUNECRAFT", "SLAYER", "FARMING", "CONSTRUCTION", "HUNTER" ]
+          }
+        }
+      },
+      "required" : [ "type", "threshold", "skills" ]
+    },
+    "CombatTaskConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "type" : {
+          "const" : "COMBAT"
+        },
+        "id" : {
+          "type" : "string"
+        },
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "priority" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "bossEncounter" : {
+          "type" : "boolean"
+        },
+        "npcIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "npcNames" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          }
+        },
+        "combatArea" : {
+          "$ref" : "#/$defs/Area"
+        },
+        "bankArea" : {
+          "$ref" : "#/$defs/Area"
+        },
+        "useSafeSpot" : {
+          "type" : "boolean"
+        },
+        "safeSpot" : {
+          "$ref" : "#/$defs/WorldPoint"
+        },
+        "trainingStyle" : {
+          "enum" : [ "ATTACK", "HITPOINTS", "MINING", "STRENGTH", "AGILITY", "SMITHING", "DEFENCE", "HERBLORE", "FISHING", "RANGED", "THIEVING", "COOKING", "PRAYER", "CRAFTING", "FIREMAKING", "MAGIC", "FLETCHING", "WOODCUTTING", "RUNECRAFT", "SLAYER", "FARMING", "CONSTRUCTION", "HUNTER" ]
+        },
+        "food" : {
+          "$ref" : "#/$defs/FoodConfig"
+        },
+        "prayer" : {
+          "$ref" : "#/$defs/PrayerConfig"
+        },
+        "loot" : {
+          "$ref" : "#/$defs/LootConfig"
+        },
+        "escape" : {
+          "$ref" : "#/$defs/EscapeConfig"
+        },
+        "tickGuard" : {
+          "$ref" : "#/$defs/TickGuardConfig"
+        },
+        "loadoutId" : {
+          "type" : "string"
+        },
+        "attention" : {
+          "enum" : [ "LOW", "MEDIUM", "HIGH" ]
+        },
+        "stopConditions" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/StopCondition"
+          }
+        }
+      },
+      "required" : [ "type", "id", "enabled", "priority", "bossEncounter", "npcIds", "npcNames", "combatArea", "bankArea", "useSafeSpot", "safeSpot", "trainingStyle", "food", "prayer", "loot", "escape", "tickGuard", "loadoutId", "attention", "stopConditions" ]
+    },
+    "WorldPoint" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "x" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "y" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "plane" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "x", "y", "plane" ]
+    },
+    "FoodConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "foodItemIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "eatAtHpPercent" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "eatJitterPercent" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "minFoodToContinue" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "withdrawQuantity" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "foodItemIds", "eatAtHpPercent", "eatJitterPercent", "minFoodToContinue", "withdrawQuantity" ]
+    },
+    "PrayerConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "prayers" : {
+          "type" : "array",
+          "items" : {
+            "enum" : [ "THICK_SKIN", "BURST_OF_STRENGTH", "CLARITY_OF_THOUGHT", "ROCK_SKIN", "SUPERHUMAN_STRENGTH", "IMPROVED_REFLEXES", "RAPID_HEAL", "PROTECT_ITEM", "STEEL_SKIN", "ULTIMATE_STRENGTH", "INCREDIBLE_REFLEXES", "PROTECT_FROM_MAGIC", "PROTECT_FROM_MISSILES", "PROTECT_FROM_MELEE", "PIETY" ]
+          }
+        },
+        "restoreAtPoints" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "restoreItemIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "withdrawQuantity" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "disableOutOfCombat" : {
+          "type" : "boolean"
+        }
+      },
+      "required" : [ "enabled", "prayers", "restoreAtPoints", "restoreItemIds", "withdrawQuantity", "disableOutOfCombat" ]
+    },
+    "LootConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "minValueGp" : {
+          "type" : "integer"
+        },
+        "lootUntradeables" : {
+          "type" : "boolean"
+        },
+        "alwaysLootIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "neverLootIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "minimum" : -2147483648,
+            "maximum" : 2147483647
+          }
+        },
+        "maxLootDistance" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "eatForLootSpace" : {
+          "type" : "boolean"
+        }
+      },
+      "required" : [ "enabled", "minValueGp", "lootUntradeables", "alwaysLootIds", "neverLootIds", "maxLootDistance", "eatForLootSpace" ]
+    },
+    "EscapeConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "escapeHpPercent" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "riskThreshold" : {
+          "type" : "number"
+        },
+        "primaryAction" : {
+          "enum" : [ "NONE", "EAT", "DRINK_RESTORE", "ENABLE_PROTECTION_PRAYER", "RETREAT_TO_SAFESPOT", "TELEPORT", "LOGOUT" ]
+        },
+        "fallbackAction" : {
+          "enum" : [ "NONE", "EAT", "DRINK_RESTORE", "ENABLE_PROTECTION_PRAYER", "RETREAT_TO_SAFESPOT", "TELEPORT", "LOGOUT" ]
+        },
+        "teleportIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          }
+        },
+        "logoutAfterEscape" : {
+          "type" : "boolean"
+        },
+        "escapeOnSkulledPlayer" : {
+          "type" : "boolean"
+        }
+      },
+      "required" : [ "enabled", "escapeHpPercent", "riskThreshold", "primaryAction", "fallbackAction", "teleportIds", "logoutAfterEscape", "escapeOnSkulledPlayer" ]
+    },
+    "TickGuardConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "attention" : {
+          "enum" : [ "LOW", "MEDIUM", "HIGH" ]
+        },
+        "maxDecisionLatencyMillis" : {
+          "type" : "integer"
+        },
+        "maxStaleTicks" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "maxMissedTicksBeforeAbort" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "attention", "maxDecisionLatencyMillis", "maxStaleTicks", "maxMissedTicksBeforeAbort" ]
+    },
+    "QuestTaskConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "type" : {
+          "const" : "QUEST"
+        },
+        "id" : {
+          "type" : "string"
+        },
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "priority" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "questId" : {
+          "type" : "string"
+        },
+        "gatherRequirements" : {
+          "type" : "boolean"
+        },
+        "buyRequirements" : {
+          "type" : "boolean"
+        },
+        "loadoutId" : {
+          "type" : "string"
+        },
+        "attention" : {
+          "enum" : [ "LOW", "MEDIUM", "HIGH" ]
+        },
+        "stopConditions" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/StopCondition"
+          }
+        }
+      },
+      "required" : [ "type", "id", "enabled", "priority", "questId", "gatherRequirements", "buyRequirements", "loadoutId", "attention", "stopConditions" ]
+    },
+    "LoadoutConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "id" : {
+          "type" : "string"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "depositAllFirst" : {
+          "type" : "boolean"
+        },
+        "equipment" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/EquipmentEntry"
+          }
+        },
+        "inventory" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/$defs/LoadoutItem"
+          }
+        }
+      },
+      "required" : [ "id", "name", "depositAllFirst", "equipment", "inventory" ]
+    },
+    "EquipmentEntry" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "slot" : {
+          "enum" : [ "HEAD", "CAPE", "NECK", "AMMO", "WEAPON", "BODY", "SHIELD", "LEGS", "HANDS", "FEET", "RING", "NONE" ]
+        },
+        "itemId" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "name" : {
+          "type" : "string"
+        }
+      },
+      "required" : [ "slot", "itemId", "name" ]
+    },
+    "LoadoutItem" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "itemId" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "quantity" : {
+          "type" : "integer"
+        },
+        "noted" : {
+          "type" : "boolean"
+        },
+        "stackable" : {
+          "type" : "boolean"
+        },
+        "required" : {
+          "type" : "boolean"
+        }
+      },
+      "required" : [ "itemId", "name", "quantity", "noted", "stackable", "required" ]
+    },
+    "TraversalConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "preferTeleports" : {
+          "type" : "boolean"
+        },
+        "allowedTeleportIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          }
+        },
+        "minTeleportSavingsTiles" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "enableRunAtEnergy" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "walkTimeoutTicks" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "poh" : {
+          "$ref" : "#/$defs/PohConfig"
+        }
+      },
+      "required" : [ "preferTeleports", "allowedTeleportIds", "minTeleportSavingsTiles", "enableRunAtEnergy", "walkTimeoutTicks", "poh" ]
+    },
+    "PohConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "entryMethod" : {
+          "enum" : [ "HOUSE_TABLET", "TELEPORT_SPELL", "CONSTRUCTION_CAPE" ]
+        },
+        "useNexus" : {
+          "type" : "boolean"
+        },
+        "nexusDestinations" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          }
+        },
+        "useJewelleryBox" : {
+          "type" : "boolean"
+        },
+        "jewelleryBoxTier" : {
+          "enum" : [ "NONE", "BASIC", "FANCY", "ORNATE" ]
+        },
+        "usePool" : {
+          "type" : "boolean"
+        },
+        "minTileSavings" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "enabled", "entryMethod", "useNexus", "nexusDestinations", "useJewelleryBox", "jewelleryBoxTier", "usePool", "minTileSavings" ]
+    },
+    "AiAdvisorConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "utility" : {
+          "$ref" : "#/$defs/UtilityAdvisorConfig"
+        },
+        "goap" : {
+          "$ref" : "#/$defs/GoapAdvisorConfig"
+        },
+        "behaviorTree" : {
+          "$ref" : "#/$defs/BehaviorTreeAdvisorConfig"
+        },
+        "risk" : {
+          "$ref" : "#/$defs/RiskAdvisorConfig"
+        },
+        "llm" : {
+          "$ref" : "#/$defs/LlmAdvisorConfig"
+        }
+      },
+      "required" : [ "utility", "goap", "behaviorTree", "risk", "llm" ]
+    },
+    "UtilityAdvisorConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "budgetMicros" : {
+          "type" : "integer"
+        },
+        "reevaluateEveryTicks" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "switchHysteresis" : {
+          "type" : "number"
+        },
+        "weights" : {
+          "type" : "object",
+          "additionalProperties" : {
+            "type" : "number"
+          }
+        }
+      },
+      "required" : [ "enabled", "budgetMicros", "reevaluateEveryTicks", "switchHysteresis", "weights" ]
+    },
+    "GoapAdvisorConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "budgetMicros" : {
+          "type" : "integer"
+        },
+        "maxPlanDepth" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "maxNodesExpanded" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "enabled", "budgetMicros", "maxPlanDepth", "maxNodesExpanded" ]
+    },
+    "BehaviorTreeAdvisorConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "budgetMicros" : {
+          "type" : "integer"
+        },
+        "combatTreeId" : {
+          "type" : "string"
+        },
+        "bossTreeId" : {
+          "type" : "string"
+        }
+      },
+      "required" : [ "enabled", "budgetMicros", "combatTreeId", "bossTreeId" ]
+    },
+    "RiskAdvisorConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "budgetMicros" : {
+          "type" : "integer"
+        },
+        "escapeThreshold" : {
+          "type" : "number"
+        },
+        "hardcoreThresholdMultiplier" : {
+          "type" : "number"
+        }
+      },
+      "required" : [ "enabled", "budgetMicros", "escapeThreshold", "hardcoreThresholdMultiplier" ]
+    },
+    "LlmAdvisorConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "chatResponsesEnabled" : {
+          "type" : "boolean"
+        },
+        "stuckRecoveryEnabled" : {
+          "type" : "boolean"
+        },
+        "endpointId" : {
+          "type" : "string"
+        },
+        "timeoutMillis" : {
+          "type" : "integer"
+        },
+        "maxCallsPerHour" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "stuckTicksBeforeEscalation" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "persona" : {
+          "type" : "string"
+        }
+      },
+      "required" : [ "enabled", "chatResponsesEnabled", "stuckRecoveryEnabled", "endpointId", "timeoutMillis", "maxCallsPerHour", "stuckTicksBeforeEscalation", "persona" ]
+    },
+    "HumanizationConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "seed" : {
+          "type" : "integer"
+        },
+        "actionDelay" : {
+          "$ref" : "#/$defs/GaussianDelayConfig"
+        },
+        "reactionDelay" : {
+          "$ref" : "#/$defs/GaussianDelayConfig"
+        },
+        "cameraNudge" : {
+          "$ref" : "#/$defs/NudgeConfig"
+        },
+        "mouseNudge" : {
+          "$ref" : "#/$defs/NudgeConfig"
+        },
+        "fatigueEnabled" : {
+          "type" : "boolean"
+        },
+        "fatigueMaxSlowdownPercent" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "microBreakChancePerHour" : {
+          "type" : "number"
+        }
+      },
+      "required" : [ "seed", "actionDelay", "reactionDelay", "cameraNudge", "mouseNudge", "fatigueEnabled", "fatigueMaxSlowdownPercent", "microBreakChancePerHour" ]
+    },
+    "GaussianDelayConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "meanMillis" : {
+          "type" : "integer"
+        },
+        "stdDevMillis" : {
+          "type" : "integer"
+        },
+        "minMillis" : {
+          "type" : "integer"
+        },
+        "maxMillis" : {
+          "type" : "integer"
+        }
+      },
+      "required" : [ "meanMillis", "stdDevMillis", "minMillis", "maxMillis" ]
+    },
+    "NudgeConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "chancePerMinute" : {
+          "type" : "number"
+        },
+        "maxMagnitude" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "enabled", "chancePerMinute", "maxMagnitude" ]
+    },
+    "BreakConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "workMinutes" : {
+          "$ref" : "#/$defs/IntRange"
+        },
+        "breakMinutes" : {
+          "$ref" : "#/$defs/IntRange"
+        },
+        "logoutDuringBreaks" : {
+          "type" : "boolean"
+        },
+        "breakOnlyAtSafePoints" : {
+          "type" : "boolean"
+        },
+        "maxDailyPlayMinutes" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "enabled", "workMinutes", "breakMinutes", "logoutDuringBreaks", "breakOnlyAtSafePoints", "maxDailyPlayMinutes" ]
+    },
+    "IntRange" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "min" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        },
+        "max" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "min", "max" ]
+    },
+    "OverlayConfig" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "fields" : {
+          "type" : "array",
+          "items" : {
+            "enum" : [ "CURRENT_TASK", "ACTIVE_ADVISOR", "AI_DECISION", "RUNTIME", "XP_PER_HOUR", "ACTIONS_PER_HOUR", "GP_PER_HOUR", "PROFIT", "NEXT_BREAK" ]
+          }
+        },
+        "refreshMillis" : {
+          "type" : "integer",
+          "minimum" : -2147483648,
+          "maximum" : 2147483647
+        }
+      },
+      "required" : [ "enabled", "fields", "refreshMillis" ]
+    }
+  }
+}

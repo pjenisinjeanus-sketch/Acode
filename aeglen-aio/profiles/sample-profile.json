@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "profileName": "Draynor Willows + Lumbridge Cows",
+  "description": "Rolls Woodcutting to 60 on willows, then trains Strength on cows. Standard account with GE restocking; ironman block pre-filled for switching modes.",
+  "account": {
+    "mode": "STANDARD",
+    "members": true,
+    "autosaveOnStart": true,
+    "economy": {
+      "geBuyEnabled": true,
+      "geSellEnabled": true,
+      "sellMinValueGp": 5000,
+      "sellSmallStackMaxQuantity": 3,
+      "maxBuyPremiumPercent": 10,
+      "restockQuantityMultiplier": 3,
+      "minCashReserveGp": 20000,
+      "bondRenewalCheck": true,
+      "membershipWarnDays": 3
+    },
+    "ironman": {
+      "autoGatherPrerequisites": true,
+      "maxGatherPlanDepth": 6,
+      "maxObtainAttempts": 3,
+      "skipUnobtainableTasks": true
+    }
+  },
+  "goals": {
+    "selectionStrategy": "ROLLING_LOWEST_LEVEL",
+    "preferNonMaxed": true,
+    "levelGoalMode": "SOFT_OVERLEVEL",
+    "overlevelAllowance": 1,
+    "rotationIntervalMinutes": 45,
+    "skills": [
+      { "skill": "WOODCUTTING", "enabled": true, "targetLevel": 60, "priority": 80 },
+      { "skill": "STRENGTH", "enabled": true, "targetLevel": 40, "priority": 60 },
+      { "skill": "ATTACK", "enabled": false, "targetLevel": 40, "priority": 50 }
+    ],
+    "quests": [
+      { "questId": "COOKS_ASSISTANT", "enabled": true, "priority": 90 }
+    ],
+    "bosses": [
+      { "bossId": "OBOR", "enabled": false, "targetKillCount": 10, "priority": 40, "taskId": "obor-boss" }
+    ]
+  },
+  "tasks": [
+    {
+      "type": "SKILLING",
+      "id": "wc-draynor-willows",
+      "enabled": true,
+      "priority": 80,
+      "skill": "WOODCUTTING",
+      "resourceNames": ["Willow tree"],
+      "resourceObjectIds": [10819],
+      "interactAction": "Chop down",
+      "productItemIds": [1519],
+      "toolItemIds": [1359, 1351],
+      "minimumLevel": 30,
+      "workArea": { "minX": 3081, "minY": 3225, "maxX": 3091, "maxY": 3239, "plane": 0 },
+      "bankArea": { "minX": 3092, "minY": 3240, "maxX": 3097, "maxY": 3246, "plane": 0 },
+      "inventoryMode": "BANK",
+      "keepItemIds": [1359, 1351],
+      "loadoutId": "woodcutting",
+      "attention": "LOW",
+      "stopConditions": [
+        { "type": "LEVEL_REACHED", "threshold": 60, "skills": ["WOODCUTTING"] }
+      ]
+    },
+    {
+      "type": "COMBAT",
+      "id": "cows-lumbridge",
+      "enabled": true,
+      "priority": 60,
+      "bossEncounter": false,
+      "npcIds": [2790],
+      "npcNames": ["Cow"],
+      "combatArea": { "minX": 3253, "minY": 3255, "maxX": 3265, "maxY": 3297, "plane": 0 },
+      "bankArea": { "minX": 3092, "minY": 3240, "maxX": 3097, "maxY": 3246, "plane": 0 },
+      "useSafeSpot": false,
+      "safeSpot": { "x": 3256, "y": 3264, "plane": 0 },
+      "trainingStyle": "STRENGTH",
+      "food": {
+        "foodItemIds": [379, 315],
+        "eatAtHpPercent": 50,
+        "eatJitterPercent": 8,
+        "minFoodToContinue": 2,
+        "withdrawQuantity": 10
+      },
+      "prayer": {
+        "enabled": false,
+        "prayers": [],
+        "restoreAtPoints": 10,
+        "restoreItemIds": [],
+        "withdrawQuantity": 0,
+        "disableOutOfCombat": true
+      },
+      "loot": {
+        "enabled": true,
+        "minValueGp": 100,
+        "lootUntradeables": true,
+        "alwaysLootIds": [1739],
+        "neverLootIds": [2132],
+        "maxLootDistance": 6,
+        "eatForLootSpace": false
+      },
+      "escape": {
+        "enabled": true,
+        "escapeHpPercent": 25,
+        "riskThreshold": 0.8,
+        "primaryAction": "EAT",
+        "fallbackAction": "TELEPORT",
+        "teleportIds": ["VARROCK_TELEPORT_TAB"],
+        "logoutAfterEscape": false,
+        "escapeOnSkulledPlayer": true
+      },
+      "tickGuard": {
+        "attention": "MEDIUM",
+        "maxDecisionLatencyMillis": 60,
+        "maxStaleTicks": 3,
+        "maxMissedTicksBeforeAbort": 5
+      },
+      "loadoutId": "melee-cows",
+      "attention": "MEDIUM",
+      "stopConditions": [
+        { "type": "LEVEL_REACHED", "threshold": 40, "skills": ["STRENGTH"] },
+        { "type": "RUNTIME_MINUTES", "threshold": 120, "skills": [] }
+      ]
+    },
+    {
+      "type": "COMBAT",
+      "id": "obor-boss",
+      "enabled": false,
+      "priority": 40,
+      "bossEncounter": true,
+      "npcIds": [7416],
+      "npcNames": ["Obor"],
+      "combatArea": { "minX": 3087, "minY": 9796, "maxX": 3100, "maxY": 9812, "plane": 0 },
+      "bankArea": { "minX": 3092, "minY": 3240, "maxX": 3097, "maxY": 3246, "plane": 0 },
+      "useSafeSpot": false,
+      "safeSpot": { "x": 3094, "y": 9800, "plane": 0 },
+      "trainingStyle": "STRENGTH",
+      "food": {
+        "foodItemIds": [379],
+        "eatAtHpPercent": 60,
+        "eatJitterPercent": 5,
+        "minFoodToContinue": 4,
+        "withdrawQuantity": 20
+      },
+      "prayer": {
+        "enabled": true,
+        "prayers": ["PROTECT_FROM_MELEE", "ULTIMATE_STRENGTH"],
+        "restoreAtPoints": 15,
+        "restoreItemIds": [2434],
+        "withdrawQuantity": 4,
+        "disableOutOfCombat": true
+      },
+      "loot": {
+        "enabled": true,
+        "minValueGp": 1000,
+        "lootUntradeables": true,
+        "alwaysLootIds": [],
+        "neverLootIds": [526],
+        "maxLootDistance": 8,
+        "eatForLootSpace": true
+      },
+      "escape": {
+        "enabled": true,
+        "escapeHpPercent": 35,
+        "riskThreshold": 0.6,
+        "primaryAction": "TELEPORT",
+        "fallbackAction": "LOGOUT",
+        "teleportIds": ["VARROCK_TELEPORT_TAB"],
+        "logoutAfterEscape": true,
+        "escapeOnSkulledPlayer": true
+      },
+      "tickGuard": {
+        "attention": "HIGH",
+        "maxDecisionLatencyMillis": 15,
+        "maxStaleTicks": 1,
+        "maxMissedTicksBeforeAbort": 2
+      },
+      "loadoutId": "boss-melee",
+      "attention": "HIGH",
+      "stopConditions": [
+        { "type": "PROFIT_GAINED", "threshold": 500000, "skills": [] }
+      ]
+    },
+    {
+      "type": "QUEST",
+      "id": "quest-cooks-assistant",
+      "enabled": true,
+      "priority": 90,
+      "questId": "COOKS_ASSISTANT",
+      "gatherRequirements": true,
+      "buyRequirements": true,
+      "loadoutId": "questing",
+      "attention": "MEDIUM",
+      "stopConditions": []
+    }
+  ],
+  "loadouts": [
+    {
+      "id": "woodcutting",
+      "name": "Woodcutting (axe only)",
+      "depositAllFirst": true,
+      "equipment": [
+        { "slot": "BODY", "itemId": 1129, "name": "Leather body" },
+        { "slot": "FEET", "itemId": 1061, "name": "Leather boots" }
+      ],
+      "inventory": [
+        { "itemId": 1359, "name": "Rune axe", "quantity": 1, "noted": false, "stackable": false, "required": false },
+        { "itemId": 1351, "name": "Bronze axe", "quantity": 1, "noted": false, "stackable": false, "required": false }
+      ]
+    },
+    {
+      "id": "melee-cows",
+      "name": "Melee - cows",
+      "depositAllFirst": true,
+      "equipment": [
+        { "slot": "WEAPON", "itemId": 1323, "name": "Iron scimitar" },
+        { "slot": "BODY", "itemId": 1129, "name": "Leather body" },
+        { "slot": "FEET", "itemId": 1061, "name": "Leather boots" }
+      ],
+      "inventory": [
+        { "itemId": 379, "name": "Lobster", "quantity": 10, "noted": false, "stackable": false, "required": true },
+        { "itemId": 8007, "name": "Varrock teleport", "quantity": 2, "noted": false, "stackable": true, "required": true }
+      ]
+    },
+    {
+      "id": "boss-melee",
+      "name": "Melee - Obor",
+      "depositAllFirst": true,
+      "equipment": [
+        { "slot": "WEAPON", "itemId": 1323, "name": "Iron scimitar" },
+        { "slot": "BODY", "itemId": 1129, "name": "Leather body" }
+      ],
+      "inventory": [
+        { "itemId": 379, "name": "Lobster", "quantity": 20, "noted": false, "stackable": false, "required": true },
+        { "itemId": 2434, "name": "Prayer potion(4)", "quantity": 4, "noted": false, "stackable": false, "required": true },
+        { "itemId": 8007, "name": "Varrock teleport", "quantity": 3, "noted": false, "stackable": true, "required": true }
+      ]
+    },
+    {
+      "id": "questing",
+      "name": "Questing (empty + teleports)",
+      "depositAllFirst": true,
+      "equipment": [],
+      "inventory": [
+        { "itemId": 995, "name": "Coins", "quantity": 10000, "noted": false, "stackable": true, "required": false },
+        { "itemId": 8013, "name": "Teleport to house", "quantity": 2, "noted": false, "stackable": true, "required": false }
+      ]
+    }
+  ],
+  "traversal": {
+    "preferTeleports": true,
+    "allowedTeleportIds": ["VARROCK_TELEPORT_TAB", "POH_NEXUS_LUMBRIDGE", "POH_NEXUS_DRAYNOR"],
+    "minTeleportSavingsTiles": 60,
+    "enableRunAtEnergy": 35,
+    "walkTimeoutTicks": 200,
+    "poh": {
+      "enabled": true,
+      "entryMethod": "HOUSE_TABLET",
+      "useNexus": true,
+      "nexusDestinations": ["LUMBRIDGE", "DRAYNOR_MANOR"],
+      "useJewelleryBox": true,
+      "jewelleryBoxTier": "FANCY",
+      "usePool": true,
+      "minTileSavings": 80
+    }
+  },
+  "ai": {
+    "utility": {
+      "enabled": true,
+      "budgetMicros": 250,
+      "reevaluateEveryTicks": 100,
+      "switchHysteresis": 0.1,
+      "weights": {
+        "levelGap": 0.8,
+        "gpPerHour": 0.3,
+        "supplyCoverage": 0.6,
+        "questUnlockValue": 0.7,
+        "risk": 0.9
+      }
+    },
+    "goap": {
+      "enabled": true,
+      "budgetMicros": 2000,
+      "maxPlanDepth": 8,
+      "maxNodesExpanded": 5000
+    },
+    "behaviorTree": {
+      "enabled": true,
+      "budgetMicros": 100,
+      "combatTreeId": "melee-standard",
+      "bossTreeId": "boss-generic"
+    },
+    "risk": {
+      "enabled": true,
+      "budgetMicros": 100,
+      "escapeThreshold": 0.75,
+      "hardcoreThresholdMultiplier": 0.7
+    },
+    "llm": {
+      "enabled": false,
+      "chatResponsesEnabled": false,
+      "stuckRecoveryEnabled": false,
+      "endpointId": "",
+      "timeoutMillis": 4000,
+      "maxCallsPerHour": 12,
+      "stuckTicksBeforeEscalation": 300,
+      "persona": "casual, terse, lowercase, rarely replies"
+    }
+  },
+  "humanization": {
+    "seed": 0,
+    "actionDelay": { "meanMillis": 420, "stdDevMillis": 130, "minMillis": 120, "maxMillis": 1800 },
+    "reactionDelay": { "meanMillis": 260, "stdDevMillis": 90, "minMillis": 90, "maxMillis": 900 },
+    "cameraNudge": { "enabled": true, "chancePerMinute": 0.6, "maxMagnitude": 180 },
+    "mouseNudge": { "enabled": true, "chancePerMinute": 1.5, "maxMagnitude": 40 },
+    "fatigueEnabled": true,
+    "fatigueMaxSlowdownPercent": 25,
+    "microBreakChancePerHour": 2.0
+  },
+  "breaks": {
+    "enabled": true,
+    "workMinutes": { "min": 45, "max": 95 },
+    "breakMinutes": { "min": 5, "max": 22 },
+    "logoutDuringBreaks": true,
+    "breakOnlyAtSafePoints": true,
+    "maxDailyPlayMinutes": 360
+  },
+  "globalStopConditions": [
+    { "type": "RUNTIME_MINUTES", "threshold": 480, "skills": [] },
+    { "type": "XP_GAINED", "threshold": 2000000, "skills": [] }
+  ],
+  "overlay": {
+    "enabled": true,
+    "fields": ["CURRENT_TASK", "ACTIVE_ADVISOR", "AI_DECISION", "RUNTIME", "XP_PER_HOUR", "ACTIONS_PER_HOUR", "GP_PER_HOUR", "NEXT_BREAK"],
+    "refreshMillis": 500
+  }
+}
